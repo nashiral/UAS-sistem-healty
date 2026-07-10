@@ -47,6 +47,7 @@ export default function LoginScreen({ navigation }: any) {
         value={username}
         onChangeText={setUsername}
         autoCapitalize="none"
+        testID="usernameInput"
       />
       <TextInput
         style={styles.input}
@@ -54,15 +55,16 @@ export default function LoginScreen({ navigation }: any) {
         secureTextEntry
         value={password}
         onChangeText={setPassword}
+        testID="passwordInput"
       />
       {loading ? (
         <ActivityIndicator size="large" color="#0000ff" />
       ) : (
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.button} onPress={handleLogin}>
+          <TouchableOpacity style={styles.button} onPress={handleLogin} accessibilityLabel="loginButton">
             <Text style={styles.buttonText}>Login</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={[styles.button, styles.buttonSecondary]} onPress={handleRegister}>
+          <TouchableOpacity style={[styles.button, styles.buttonSecondary]} onPress={handleRegister} accessibilityLabel="registerButton">
             <Text style={styles.buttonTextSecondary}>Register</Text>
           </TouchableOpacity>
         </View>

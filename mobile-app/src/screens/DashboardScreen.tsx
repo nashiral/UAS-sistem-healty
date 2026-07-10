@@ -46,7 +46,7 @@ export default function DashboardScreen({ navigation }: any) {
       <Text style={styles.cardTitle}>{item.title}</Text>
       <Text style={styles.cardDesc}>{item.description}</Text>
       <Text style={styles.cardDate}>{new Date(item.created_at).toLocaleDateString()}</Text>
-      <TouchableOpacity style={styles.deleteButton} onPress={() => deleteReport(item.id)}>
+      <TouchableOpacity style={styles.deleteButton} onPress={() => deleteReport(item.id)} accessibilityLabel="deleteButton">
         <Text style={styles.deleteText}>Delete</Text>
       </TouchableOpacity>
     </View>
@@ -56,7 +56,7 @@ export default function DashboardScreen({ navigation }: any) {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerText}>Hello, {username}</Text>
-        <TouchableOpacity onPress={logout} style={styles.logoutButton}>
+        <TouchableOpacity onPress={logout} style={styles.logoutButton} accessibilityLabel="logoutButton">
           <Text style={styles.logoutText}>Logout</Text>
         </TouchableOpacity>
       </View>
@@ -75,6 +75,7 @@ export default function DashboardScreen({ navigation }: any) {
       <TouchableOpacity 
         style={styles.fab} 
         onPress={() => navigation.navigate('AddReport')}
+        accessibilityLabel="addReportFab"
       >
         <Text style={styles.fabText}>+</Text>
       </TouchableOpacity>

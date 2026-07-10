@@ -6,3 +6,12 @@ node_modules/
 dist/
 build/
 .DS_Store
+
+# Robot Framework
+qa/venv/
+qa/*.html
+qa/*.xml
+qa/*.png
+
+# Expo
+.expo/

@@ -73,7 +73,7 @@ export default function AddReportScreen({ navigation }: any) {
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.label}>Title</Text>
-      <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="Enter title" />
+      <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="Enter title" testID="titleInput" />
 
       <Text style={styles.label}>Description</Text>
       <TextInput 
@@ -83,6 +83,7 @@ export default function AddReportScreen({ navigation }: any) {
         placeholder="Enter description" 
         multiline 
         numberOfLines={4} 
+        testID="descInput"
       />
 
       <View style={styles.buttonRow}>
@@ -105,7 +106,7 @@ export default function AddReportScreen({ navigation }: any) {
       {loading ? (
         <ActivityIndicator size="large" color="#0000ff" style={{ marginTop: 20 }} />
       ) : (
-        <TouchableOpacity style={styles.submitButton} onPress={submitReport}>
+        <TouchableOpacity style={styles.submitButton} onPress={submitReport} accessibilityLabel="submitButton">
           <Text style={styles.submitText}>Submit Report</Text>
         </TouchableOpacity>
       )}
